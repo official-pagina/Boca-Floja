@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Boca Floja Smash Burgers</title>
+<meta name="claude:search" content="Sitio de la hamburguesería Boca Floja Smash Burgers: menú con precios, pedido en línea que se manda por WhatsApp y datos para pagar por transferencia. Se eligen productos, tamaños, salsas y papas, y el carrito arma el mensaje. Estilo diner en azul, rojo, crema y amarillo con logotipo animado y fotos de comida.">
+<meta name="description" content="Smash burgers, boneless, hot-dogs y banderillas coreanas a domicilio. Todos los pedidos por WhatsApp, de 6 a 11 PM.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#004aad">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23004aad'/%3E%3Cpath d='M6 14a10 8 0 0 1 20 0z' fill='%23ffb84a'/%3E%3Cpath d='M5 15h22v4H5z' fill='%23ff3a1f'/%3E%3Cpath d='M6 20h20v2a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z' fill='%23ffb84a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@500;700;800&family=Yellowtail&display=swap">
+<style>
+:root{color-scheme:light;--blue:#004aad;--ink:#061f52;--red:#ff3a1f;--deep:#d42a12;--cream:#fff1de;--yel:#ffc94d;--big:'Dela Gothic One','Arial Black',sans-serif;--line:3px solid var(--ink)}
+*{box-sizing:border-box;min-width:0}
+main{overflow-x:clip}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:136px}
+body{margin:0;background:var(--blue);color:var(--ink);font:500 16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}img,svg{max-width:100%;display:block}
+h2{font:400 clamp(34px,6vw,60px)/1.05 var(--big);text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}[hidden]{display:none!important}
+:focus-visible{outline:4px solid var(--yel);outline-offset:3px}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(18px,4vw)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 24px;border:var(--line);border-radius:16px;background:var(--yel);color:var(--ink);font-weight:800;font-size:17px;text-decoration:none;text-align:center;box-shadow:5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.btn:active{transform:translate(5px,5px);box-shadow:0 0 0 var(--ink)}
+.btn.w{background:#fff}.btn.wa{background:#25d366}
+.btn svg{width:24px;height:24px;flex:none}
+/* logotipo */
+.logo .ol{fill:var(--cream);stroke:var(--cream);stroke-width:26;stroke-linejoin:round}
+.logo .sh{fill:var(--ink);stroke:var(--ink);stroke-width:26;stroke-linejoin:round;transform:translate(10px,14px)}
+.logo .fl{fill:var(--red)}
+.logo g{transform-box:fill-box}
+/* encabezado */
+header{position:sticky;top:0;z-index:20;background:var(--blue);border-bottom:var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;height:68px}
+header .logo{width:158px;flex:none}
+header nav{display:flex;gap:22px;margin-left:auto}
+header nav a{color:#fff;font-weight:700;text-decoration:none;padding:10px 0}
+header nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+#openCart{white-space:nowrap;min-height:46px;padding:6px 16px;box-shadow:3px 3px 0 var(--ink)}
+.n{display:grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:99px;background:var(--deep);color:#fff;font-size:14px}
+.bump{animation:bump .45s}
+/* portada */
+.hero{position:relative;overflow:hidden;color:#fff}
+.hero .wrap{position:relative;padding-top:clamp(26px,4vw,48px);padding-bottom:clamp(84px,10vw,140px)}
+.hero .logo{width:100%;overflow:visible;position:relative;z-index:1;pointer-events:none}
+.duo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;align-items:center;margin-top:-8px}
+.hero h1 span{display:block;font:400 clamp(36px,4.700vw,58px)/1.1 Yellowtail,cursive;color:var(--cream);transform:rotate(-4deg);transform-origin:left;white-space:nowrap;margin-bottom:26px}
+.hero p{font-size:clamp(17px,1.6vw,20px);max-width:32ch}
+.acts{display:flex;flex-wrap:wrap;gap:16px;margin:26px 0}
+.hours{font-weight:700;display:flex;gap:10px;align-items:center}
+.hours i{width:14px;height:14px;border-radius:50%;background:var(--yel);border:2px solid #fff;flex:none}
+.hours.on i{background:#3ddc6b;animation:pulse 1.6s infinite}
+.stage{position:relative;aspect-ratio:1/.86;border:0;background:none;padding:0;width:100%;-webkit-tap-highlight-color:transparent}
+.sun{position:absolute;inset:-14%;animation:spin 60s linear infinite}
+.disc{position:absolute;width:74%;aspect-ratio:1;left:13%;top:7%;border-radius:50%;background:var(--red);border:8px solid var(--cream)}
+.stage img{position:absolute}
+.main{width:84%;left:8%;top:17%;transform-origin:50% 100%;animation:smash 5s infinite}
+.s1{width:38%;right:-3%;bottom:1%;animation:bob 4s ease-in-out infinite}
+.s2{width:39%;left:-4%;bottom:0;animation:bob 4.6s -2s ease-in-out infinite}
+.stage.hit .main{animation:hit .7s}
+.pow{position:absolute;right:2%;top:3%;background:var(--yel);color:var(--ink);font:400 clamp(14px,1.8vw,21px)/1.1 var(--big);padding:12px 16px;border:var(--line);border-radius:14px;transform:rotate(9deg);box-shadow:4px 4px 0 var(--ink)}
+/* cinta */
+.tape{position:relative;z-index:2;height:0}
+.tape div{position:absolute;left:-3%;width:106%;top:-46px;transform:rotate(-2deg);background:var(--red);border-block:var(--line);overflow:hidden;padding:13px 0}
+.tape p{display:flex;width:max-content;animation:run 32s linear infinite;color:#fff;font:400 clamp(19px,2.4vw,27px)/1.3 var(--big);white-space:nowrap}
+.tape span{padding-right:44px}
+.check{height:84px;background:conic-gradient(var(--cream) 25%,var(--blue) 0 50%,var(--cream) 0 75%,var(--blue) 0) 0 0/56px 56px;animation:chk 6s linear infinite}
+/* menú */
+.chips{position:sticky;top:68px;z-index:15;background:var(--cream);border-block:var(--line)}
+.chips .wrap{display:flex;gap:10px;overflow-x:auto;padding-block:9px;scrollbar-width:none}
+.chips a{flex:none;min-height:44px;display:flex;align-items:center;padding:0 17px;border:2px solid var(--ink);border-radius:99px;font-weight:700;color:var(--ink);text-decoration:none;background:#fff}
+.chips a.on{background:var(--blue);color:#fff}
+.cat{padding-block:clamp(44px,6vw,84px);background:var(--cream);overflow:clip}
+.cat:nth-of-type(even){background:var(--blue)}
+.cat .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(22px,4vw,60px);align-items:start}
+.cat aside{position:sticky;top:160px}
+.cat h2{color:var(--deep)}.cat:nth-of-type(even) h2{color:var(--yel)}
+.cat aside p{margin-top:12px;max-width:34ch}.cat:nth-of-type(even) aside p{color:#fff}
+.cat aside img{margin:20px auto 0;width:100%;max-height:360px;object-fit:contain}
+.cat aside .flat{border-bottom:8px solid var(--red)}.cat:nth-of-type(even) aside .flat{border-color:var(--yel)}
+.item:last-child:nth-child(odd){grid-column:1/-1}
+.cat aside .add{font:400 clamp(27px,3vw,36px)/1.05 Yellowtail,cursive;color:var(--blue);transform:rotate(-4deg);margin-top:18px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,292px),1fr));gap:18px}
+.item{display:flex;flex-direction:column;background:#fff;border:var(--line);border-radius:20px;padding:18px;box-shadow:5px 5px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.item:hover{transform:translate(-3px,-3px) rotate(-.6deg);box-shadow:9px 9px 0 var(--red)}
+.item h3{font:400 21px/1.15 var(--big);color:var(--blue)}
+.item p{margin:8px 0 16px}
+.item footer{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.price{font:400 23px/1.15 var(--big);color:var(--ink)}
+.price small{display:block;font:700 14px/1.45 Figtree,sans-serif}
+.item .btn{min-height:46px;padding:8px 18px;font-size:16px;border-radius:12px;box-shadow:3px 3px 0 var(--ink);flex:none}
+/* transferencia */
+.pay{background:var(--red);padding-block:clamp(56px,7vw,100px);border-top:var(--line)}
+.pay .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,5vw,70px);align-items:center}
+.pay h2{color:#fff}
+.pay ol{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:a}
+.pay li{counter-increment:a;display:flex;gap:14px;align-items:center;background:var(--cream);border:var(--line);border-radius:16px;padding:12px 16px;font-weight:700}
+.pay li::before{content:counter(a);font:400 24px/1 var(--big);color:var(--deep);width:24px;flex:none}
+.card{background:var(--blue);color:#fff;border:var(--line);border-radius:26px;padding:clamp(20px,3vw,34px);box-shadow:10px 10px 0 var(--ink);transform:rotate(1.6deg);transition:transform .25s;position:relative;overflow:hidden}
+.card:hover{transform:none}
+.card>*{position:relative}
+.card::after{content:"";position:absolute;right:0;top:0;width:112px;height:56px;background:conic-gradient(var(--cream) 25%,transparent 0 50%,var(--cream) 0 75%,transparent 0) 0 0/28px 28px}
+.card dl{margin:0;display:grid;gap:18px}.card dt{font-size:15px;font-weight:700;color:var(--yel)}
+.card dd{margin:0;font:400 clamp(20px,2.4vw,27px)/1.2 var(--big)}
+.card .clabe{font-size:clamp(17px,2.35vw,26px);font-variant-numeric:tabular-nums}
+.card .btn{margin-top:24px;width:100%}
+.end{background:var(--blue);color:#fff;border-top:var(--line);padding-block:52px 120px}
+.end .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) auto;gap:36px;align-items:center}
+.end p{font-size:18px;margin-bottom:8px}.end a:not(.btn){color:var(--yel);font-weight:800}
+.smile{width:110px;transform:rotate(-10deg);animation:bob 4s ease-in-out infinite}
+/* barra, hoja y carrito */
+#bar{position:fixed;z-index:30;left:50%;bottom:max(14px,env(safe-area-inset-bottom));translate:-50% 0;width:min(460px,calc(100% - 28px));justify-content:space-between;min-height:60px;animation:up .4s}
+dialog{border:var(--line);padding:0;background:var(--cream);color:var(--ink);max-width:none;max-height:none}
+dialog::backdrop{background:#061f52b8}
+#sheet{margin:auto;width:min(540px,calc(100% - 24px));max-height:92dvh;border-radius:26px;overflow:auto}
+#sheet[open]{animation:pop .3s}
+#cart{margin:0 0 0 auto;width:min(500px,100%);height:100dvh;border-width:0 0 0 3px;overflow:auto}
+#cart[open]{animation:side .3s}
+.top{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--blue);color:#fff;padding:14px 20px;border-bottom:var(--line)}
+.top h2{font-size:24px}
+.x{width:44px;height:44px;border:2px solid var(--ink);border-radius:12px;background:var(--yel);font-size:26px;line-height:1;font-weight:700;flex:none}
+.in{padding:20px;display:grid;gap:20px}
+fieldset{border:0;margin:0;padding:0}legend,.lab{font-weight:800;margin-bottom:8px;display:block;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts label{position:relative;flex:1 1 130px;min-height:50px;display:flex;justify-content:center;align-items:center;text-align:center;border:2px solid var(--ink);border-radius:14px;background:#fff;font-weight:700;padding:8px 12px;cursor:pointer}
+.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opts label:has(:checked){background:var(--blue);color:#fff}
+.opts label:has(:focus-visible){outline:4px solid var(--yel);outline-offset:2px}
+.field{width:100%;min-height:50px;border:2px solid var(--ink);border-radius:14px;background:#fff;padding:12px 14px;font-size:16px}
+textarea.field{resize:vertical;min-height:76px}
+.bad{border-color:var(--deep);animation:blink .5s 4}
+.qty{display:inline-flex;align-items:center;border:2px solid var(--ink);border-radius:14px;background:#fff;overflow:hidden}
+.qty button{width:46px;height:46px;border:0;background:none;font-size:24px;font-weight:800}.qty button:hover{background:var(--yel)}
+.qty b{min-width:28px;text-align:center}
+.go{display:flex;gap:14px;align-items:center}.go .btn{flex:1}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:14px 0;border-bottom:2px dashed #061f5255}
+.ln h3{font:400 17px/1.25 var(--big);color:var(--blue)}.ln p{font-size:15px;overflow-wrap:anywhere}
+.ln .price{font-size:18px}
+.ln div{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.del{border:0;background:none;text-decoration:underline;font-weight:700;min-height:44px;padding:0 8px}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font:400 25px/1.2 var(--big)}
+.note{font-size:15px}
+.err{color:#b01d08;font-weight:800}
+.mini{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:14px;display:grid;gap:10px}
+.mini b{font-variant-numeric:tabular-nums}
+.mini .btn,.wide{width:100%}
+.btn.off{background:#e6dccd;box-shadow:none}
+.empty{text-align:center;padding:30px 0;display:grid;gap:18px;justify-items:center}.empty img{width:230px}
+#toast{position:fixed;z-index:60;left:50%;bottom:92px;translate:-50% 0;background:var(--ink);color:#fff;font-weight:700;padding:12px 20px;border-radius:14px;border:2px solid var(--yel);width:max-content;max-width:calc(100% - 32px);margin:0;inset-inline-end:auto;top:auto}
+/* movimiento */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes run{to{transform:translateX(-50%)}}
+@keyframes chk{to{background-position:56px 0}}
+@keyframes bob{50%{transform:translateY(-12px) rotate(3deg)}}
+@keyframes pulse{50%{box-shadow:0 0 0 7px #3ddc6b44}}
+@keyframes smash{0%,78%,100%{transform:none}84%{transform:translateY(-9%) scale(.97,1.04)}89%{transform:scale(1.13,.74)}94%{transform:scale(.97,1.05)}}
+@keyframes hit{0%{transform:translateY(-6%)}25%{transform:scale(1.22,.52)}55%{transform:scale(.93,1.12)}78%{transform:scale(1.04,.96)}}
+@keyframes bump{40%{transform:scale(1.5)}}
+@keyframes up{from{transform:translateY(120px)}}
+@keyframes pop{from{transform:translateY(60px) scale(.95);opacity:0}}
+@keyframes side{from{transform:translateX(100%)}}
+@keyframes blink{50%{background:#ffc9bf}}
+@keyframes drop{0%{transform:translateY(-560px) rotate(-14deg)}60%{transform:none}72%{transform:scaleY(.84)}86%{transform:scaleY(1.05)}}
+@keyframes wave{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(7deg)}}
+@keyframes tap{0%,84%,100%{transform:none}89%,96%{transform:rotate(-4deg)}}
+@keyframes loose{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(9deg)}}
+@keyframes slide{from{transform:translateX(-22%)}}
+.hero .lt{transform-origin:50% 100%;animation:drop .8s cubic-bezier(.3,.7,.4,1) both}
+.hero .hand{transform-origin:55% 100%;animation:wave 2.6s ease-in-out infinite}
+.hero .hand2{transform-origin:80% 60%;animation:tap 5s infinite}
+.hero .floja{transform-origin:22% 72%;animation:drop .8s .55s cubic-bezier(.3,.7,.4,1) both,loose 2.8s 1.5s ease-in-out infinite}
+@supports(animation-timeline:view()){.cat aside img{animation:slide linear both;animation-timeline:view();animation-range:entry 0% cover 34%}}
+@media(min-width:861px){.hero .wrap{padding-top:26px}.hero .logo{width:74%}.duo{margin-top:-84px;align-items:end}.stage{max-width:580px;margin-left:auto}.pow{top:-2%}}
+@media(max-width:860px){
+header nav{display:none}#openCart{margin-left:auto}
+.duo{grid-template-columns:minmax(0,1fr)}.duo>div{order:2}.stage{max-width:520px;margin:auto}
+.hero h1 span{margin-bottom:16px}
+.cat .wrap,.pay .wrap{grid-template-columns:minmax(0,1fr)}
+.cat aside{position:static;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px;align-items:center}
+.cat aside img{grid-column:2;grid-row:1/4;margin:0;max-height:220px}.cat aside .add{font-size:23px;margin-top:12px}
+.end .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.cat h2{font-size:29px}.acts .btn{width:100%}html{scroll-padding-top:128px}.hero .sun{inset:-8%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.200-1.400A10 10 0 1 0 12 2Zm0 18.200a8.200 8.200 0 0 1-4.200-1.100l-.3-.2-3.100.8.800-3-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8s-.4-.1-.6.1l-.8 1c-.1.200-.3.200-.5.100a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.700-1.300v-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.300 2.900 2.900 0 0 0-.9 2.200 5 5 0 0 0 1.100 2.700 11.500 11.500 0 0 0 4.400 3.900c1.600.7 2.300.8 3.100.6a2.600 2.600 0 0 0 1.700-1.200 2.100 2.100 0 0 0 .2-1.200c-.1-.1-.3-.2-.8-.4Z"/></symbol></svg>
+<header><div class="wrap">
+<a href="#inicio" aria-label="Boca Floja, inicio"><svg class="logo" viewBox="0 0 2420 690" aria-hidden="true">%%LOGO%%</svg></a>
+<nav><a href="#menu">Menú</a><a href="#transferencia">Transferencia</a><a href="#contacto">Contacto</a></nav>
+<button class="btn" id="openCart">Mi pedido <span class="n" id="count">0</span></button>
+</div></header>
+<main>
+<section class="hero" id="inicio"><div class="wrap">
+<svg class="logo" viewBox="0 0 2420 690" role="img" aria-label="Boca Floja">%%LOGO%%</svg>
+<div class="duo"><div>
+<h1><span>Smash Burgers y más</span></h1>
+<p>Carne smasheada, boneless, hot-dogs y banderillas coreanas hasta tu puerta. Arma tu pedido aquí y mándalo por WhatsApp.</p>
+<div class="acts"><a class="btn" href="#menu">Ver menú y ordenar</a><a class="btn w" href="https://wa.me/525535735962?text=Hola%20Boca%20Floja%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a></div>
+<p class="hours" id="hours"><i></i><span>Servicio de 6 PM a 11 PM</span></p>
+</div>
+<button class="stage" id="stage" aria-label="Aplastar la hamburguesa"><svg class="sun" id="sun" viewBox="-100 -100 200 200" aria-hidden="true"></svg><span class="disc"></span>
+<img class="main" src="img/burger.webp" alt="Hamburguesa smash con doble carne y queso"><img class="s2" src="img/papas.webp" alt=""><img class="s1" src="img/bonelessburger.webp" alt=""><span class="pow" id="pow">¡Aplástala!</span></button>
+</div></div></section>
+<div class="tape" aria-hidden="true"><div><p id="tape"></p></div></div><div class="check" aria-hidden="true"></div>
+<nav class="chips" aria-label="Categorías del menú"><div class="wrap" id="chips"></div></nav>
+<div id="menu"></div>
+<section class="pay" id="transferencia"><div class="wrap">
+<div><h2>Paga por transferencia</h2><ol><li>Manda tu pedido y espera a que confirmemos el total con envío.</li><li>Copia la CLABE y transfiere desde la app de tu banco.</li><li>Envía tu comprobante por WhatsApp.</li></ol></div>
+<div class="card"><dl><div><dt>Banco</dt><dd>Nu México</dd></div><div><dt>Beneficiario</dt><dd>Yael Vazquez</dd></div><div><dt>CLABE interbancaria</dt><dd class="clabe">638 180 00012485545 2</dd></div></dl>
+<button class="btn" data-copy>Copiar CLABE</button><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/525535735962?text=Hola%20Boca%20Floja%2C%20les%20mando%20mi%20comprobante%20de%20transferencia"><svg aria-hidden="true"><use href="#wa"/></svg>Enviar comprobante</a></div>
+</div></section>
+</main>
+<footer class="end" id="contacto"><div class="wrap">
+<svg class="logo" viewBox="0 0 2420 690" role="img" aria-label="Boca Floja">%%LOGO%%</svg>
+<div><p>Servicio a domicilio, de 6 PM a 11 PM</p><p>WhatsApp: <a href="https://wa.me/525535735962" target="_blank" rel="noopener">55 3573 5962</a></p><p>Precios en pesos mexicanos.</p></div>
+<svg class="smile" viewBox="0 0 100 100" fill="none" stroke="#ffc94d" stroke-width="7" stroke-linecap="round" aria-hidden="true"><path d="M78 16A44 44 0 1 0 88 28M42 28l-5 16M62 32l-5 16M28 58c6 20 32 24 42 8"/></svg>
+</div></footer>
+<button class="btn" id="bar" hidden><span id="barN"></span><span id="barT"></span></button>
+<dialog id="sheet" aria-labelledby="shT"><form method="dialog" id="shF"></form></dialog>
+<dialog id="cart" aria-labelledby="caT"><div class="top"><h2 id="caT">Tu pedido</h2><button class="x" data-close aria-label="Cerrar">×</button></div>
+<div class="in" id="none"><div class="empty"><img src="img/hotdogs.webp" alt=""><p id="noneT">Todavía no agregas nada.</p><button class="btn" data-close>Ver el menú</button><button class="btn w" id="undo" hidden>Recuperar mi pedido</button></div></div>
+<div class="in" id="full"><ul id="lines"></ul><p class="tot"><span>Total</span><span id="total"></span></p>
+<p class="note">El total no incluye envío. Te confirmamos el costo por WhatsApp según tu ubicación.</p>
+<div><label class="lab" for="nombre">Tu nombre</label><input class="field" id="nombre" autocomplete="name"></div>
+<div><label class="lab" for="dir">Dirección de entrega</label><textarea class="field" id="dir" autocomplete="street-address" placeholder="Calle, número, colonia"></textarea>
+<button type="button" class="btn w wide" id="geo" style="margin-top:10px">Compartir mi ubicación</button><p class="note" id="geoT" role="status" style="margin-top:12px" hidden></p></div>
+<div><label class="lab" for="notas">Referencias o notas (opcional)</label><input class="field" id="notas" placeholder="Portón azul, tocar el timbre"></div>
+<fieldset><legend>Forma de pago</legend><div class="opts"><label><input type="radio" name="pago" id="pagoT" value="Transferencia" checked>Transferencia</label><label><input type="radio" name="pago" id="pagoE" value="Efectivo">Efectivo</label></div></fieldset>
+<div class="mini" id="mini"><span>Nu México, a nombre de Yael Vazquez<br><b>CLABE 638180000124855452</b></span><button type="button" class="btn" data-copy>Copiar CLABE</button></div>
+<p class="err" id="err" role="alert"></p>
+<a class="btn wide off" id="send" role="button" tabindex="0" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg><span>Enviar pedido por WhatsApp</span></a>
+</div></dialog>
+<div id="toast" role="status" popover="manual"></div>
+<script>
+{
+/* ===== DATOS DEL NEGOCIO: cambia aquí precios, productos y teléfono ===== */
+const TEL='525535735962', CLABE='638180000124855452', PAPAS=45, ABRE=18, CIERRA=23;
+const CH=(a,b)=>[['Chica 250 g',a],['Familiar 500 g',b]];
+// papas:1 ofrece papas por $45 · salsa:1 pregunta la salsa · tam: tamaños con precio
+const MENU=[
+{id:'burgers',t:'Burgers',img:'onion',alt:'Hamburguesa con queso fundido y cebolla',papas:1,items:[
+ ['Classic',85,'Carne smash de res, queso americano, pepinillos, lechuga, cebolla, jitomate y jalapeños.'],
+ ['Royale',85,'Carne smash de res, doble queso americano, cebolla, jitomate y jalapeños.'],
+ ['Crispy Pollo',90,'Carne de pollo frita, queso suizo, pepinillos, lechuga, ranch y BBQ.'],
+ ['Boneless Burger',100,'150 g de boneless bañados en la salsa de tu preferencia, doble queso suizo y ranch.',{salsa:1}],
+ ['Onion',110,'Carne de res smasheada en cebolla, triple queso y tocino frito.'],
+ ['Hawaiian',110,'Carne smash de res, queso americano, queso suizo, piña y mermelada de tocino.'],
+ ['San Juan',110,'Carne de res smasheada en mostaza, triple queso, mermelada de tocino, pepinillos, lechuga, jitomate, cebolla y jalapeños.'],
+ ['Flamin Hot',125,'Carne smash de res, cuádruple queso, mermelada de tocino, bañada en queso líquido y Cheetos Flamin Hot.']]},
+{id:'boneless',t:'Boneless',img:'alitas',alt:'Boneless bañados en salsa con aderezo',papas:1,items:[
+ ['Snack',100,'200 g de boneless bañados en la salsa de tu preferencia. Incluye 1 oz de ranch.',{salsa:1}],
+ ['Dúo',190,'500 g de boneless bañados en la salsa de tu preferencia. Incluye 2 oz de ranch.',{salsa:1}],
+ ['Platón',360,'1000 g de boneless bañados en la salsa de tu preferencia. Incluye 4 oz de ranch.',{salsa:1}]]},
+{id:'snacks',t:'Snacks',img:'papas',alt:'Papas con boneless y aderezo ranch',items:[
+ ['Papas Classic',0,'Papas a la francesa, aderezo especial, queso americano y cátsup.',{tam:CH(70,130)}],
+ ['Papas Curly',0,'Papas en espiral, cátsup y queso amarillo.',{tam:CH(80,145)}],
+ ['Papas Tocino Ranch',0,'Papas a la francesa, queso suizo, mermelada de tocino y aderezo ranch.',{tam:CH(100,190)}],
+ ['Papaboneless',0,'Papas a la francesa, queso suizo, trocitos de boneless (150 g o 300 g) bañados en tu salsa favorita y aderezo ranch.',{tam:CH(110,200),salsa:1}],
+ ['Papasflamin',0,'Papas a la francesa bañadas en queso amarillo y Cheetos Flamin Hot.',{tam:CH(90,170)}],
+ ['Aros de cebolla',0,'Elige 10 o 20 piezas.',{tam:[['10 piezas',60],['20 piezas',110]]}],
+ ['Dedos de queso',0,'Elige 5 o 10 piezas.',{tam:[['5 piezas',85],['10 piezas',160]]}]]},
+{id:'hot-dogs',t:'Hot-dogs',p:'Cada orden trae 2 piezas.',img:'hotdogs',alt:'Charola de hot-dogs con cátsup y mostaza',papas:1,items:[
+ ['Classics',90,'Salchicha de res, aderezos, jitomate, cebolla y jalapeño.'],
+ ['Atocinados',110,'Salchicha de res, aderezos y mermelada de tocino.'],
+ ['Cheesedogs',110,'Salchicha de res, aderezos, verduras y queso fundido.'],
+ ['FlaminHot',110,'Salchicha de res, queso amarillo y Flamin Hot.'],
+ ['Bonedogs',125,'Salchicha de res, aderezos, trocitos de boneless bañados en salsa y ranch.',{salsa:1}]]},
+{id:'sliders',t:'Sliders',p:'Cada orden trae 3 piezas y papas incluidas.',img:'sliders',alt:'Sliders cubiertos de queso y Flamin Hot',items:[
+ ['Classics',100,'Carne de res, queso americano y aderezo.'],
+ ['Mermelada',115,'Carne de res, queso americano, queso suizo y mermelada de tocino.'],
+ ['Flamin Hot',135,'Carne de res, queso americano, queso suizo y mermelada de tocino, bañadas en queso amarillo y Flamin Hot.']]},
+{id:'banderillas',t:'Banderillas coreanas',p:'Elige tu cobertura: clásica, papa, FlaminHot o Ruffles.',img:'banderillas',alt:'Banderilla coreana con cobertura roja',papas:1,cob:['Clásica','Papa','FlaminHot','Ruffles'],items:[
+ ['Salchicha',50,'Rellena de salchicha.'],['Combinada',65,'Salchicha y queso.'],['Queso',75,'Rellena de queso.']]},
+{id:'extras',t:'Extras',img:'salsas',alt:'Vasitos de ranch, queso amarillo y mermelada de tocino',items:[
+ ['Queso amarillo líquido',15,'Porción de 2 oz.'],['Aderezo ranch',20,'Porción de 2 oz.'],['Mermelada de tocino',20,'Para ponerle a todo.'],['Refresco',25,'Dinos cuál quieres y te confirmamos si hay.',{ref:1}]]}];
+/* ======================================================================= */
+const $=i=>document.getElementById(i), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'), $m=n=>'$'+n;
+const mem={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+$('sun').innerHTML=Array.from({length:14},(_,i)=>`<path fill="#1a63c6" d="M0 0L-11 -100H11Z" transform="rotate(${i*360/14})"/>`).join('');
+$('tape').innerHTML='<span>Servicio a domicilio</span><span>55 3573 5962</span><span>Agrega papas por $45</span><span>De 6 PM a 11 PM</span>'.repeat(6);
+$('chips').innerHTML=MENU.map(c=>`<a href="#${c.id}">${c.t}</a>`).join('');
+$('menu').innerHTML=MENU.map((c,i)=>`<section class="cat" id="${c.id}"><div class="wrap"><aside><h2>${c.t}</h2>${c.p?`<p>${c.p}</p>`:''}${c.papas?`<p class="add">Agrega papas por $45 más</p>`:''}<img src="img/${c.img}.webp" alt="${c.alt}"${['alitas','sliders','salsas'].includes(c.img)?' class="flat"':''}></aside><div class="items">${c.items.map(([n,p,d,o={}],j)=>`<article class="item"><h3>${n}</h3><p>${d}</p><footer><span class="price">${o.tam?`<small>${o.tam.map(([a,b])=>`${a.replace(/ \d+ g/,'')} $${b}`).join('<br>')}</small>`:$m(p)}</span><button class="btn" data-p="${i}-${j}" aria-label="Agregar ${n}">Agregar</button></footer></article>`).join('')}</div></div></section>`).join('');
+
+/* horario, hora del centro de México */
+const abierto=()=>{const h=+new Intl.DateTimeFormat('en-US',{hour:'numeric',hourCycle:'h23',timeZone:'America/Mexico_City'}).format(new Date());return h>=ABRE&&h<CIERRA};
+const reloj=()=>{const a=abierto();$('hours').classList.toggle('on',a);$('hours').lastElementChild.textContent=a?'Estamos en horario de servicio, hasta las 11 PM':'Servicio de 6 PM a 11 PM'};
+reloj();setInterval(reloj,60000);
+
+/* aviso breve */
+let tt;const toast=t=>{const e=$('toast');clearTimeout(tt);e.textContent=t;try{e.hidePopover()}catch{}try{e.showPopover()}catch{}tt=setTimeout(()=>{try{e.hidePopover()}catch{}},2200)};
+
+/* carrito */
+let cart=(mem.get('bf-cart')||[]).filter(l=>l&&l.n&&l.q>0&&l.u>=0), last=null, geo=null;
+const sum=()=>cart.reduce((a,l)=>a+l.q*l.u,0), cnt=()=>cart.reduce((a,l)=>a+l.q,0);
+const qty=(q,a)=>`<span class="qty"><button type="button" ${a}="-1" aria-label="Quitar uno">−</button><b>${q}</b><button type="button" ${a}="1" aria-label="Agregar uno">+</button></span>`;
+function draw(){
+ mem.set('bf-cart',cart);const n=cnt(),t=$m(sum());
+ $('count').textContent=n;$('bar').hidden=!n;$('barN').textContent=`Ver pedido (${n})`;$('barT').textContent=$('total').textContent=t;
+ $('full').hidden=!n;$('none').hidden=!!n;$('undo').hidden=!last;
+ $('noneT').textContent=last?'Abrimos WhatsApp con tu pedido. Recuerda presionar enviar allá.':'Todavía no agregas nada.';
+ $('lines').innerHTML=cart.map((l,i)=>`<li class="ln" data-i="${i}"><h3>${esc(l.n)}</h3><span class="price">${$m(l.q*l.u)}</span>${l.d.length?`<p>${l.d.map(esc).join('<br>')}</p>`:''}<div>${qty(l.q,'data-d')}<button type="button" class="del">Quitar</button></div></li>`).join('');
+ check();
+}
+function add(l){
+ last=null;const k=JSON.stringify([l.n,l.u,l.d]),f=cart.find(c=>JSON.stringify([c.n,c.u,c.d])===k);
+ f?f.q+=l.q:cart.push(l);draw();toast(l.n+' en tu pedido');
+ const c=$('count');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');
+}
+$('lines').onclick=e=>{const li=e.target.closest('li'),b=e.target.closest('button');if(!li||!b)return;const i=+li.dataset.i;
+ if(b.dataset.d)cart[i].q+=+b.dataset.d;else cart[i].q=0;cart=cart.filter(l=>l.q>0);draw()};
+$('undo').onclick=()=>{cart=last||[];last=null;draw()};
+
+/* hoja del producto */
+let cur;
+function open(i,j){
+ const c=MENU[i],[n,p,d,o={}]=c.items[j];
+ cur={c,n,p,o,q:1};
+ const g=(id,t,a)=>`<fieldset><legend>${t}</legend><div class="opts">${a.map(([x,y],k)=>`<label><input type="radio" name="${id}" id="${id}${k}" value="${k}" ${k?'':'checked'}>${x}${y?` · $${y}`:''}</label>`).join('')}</div></fieldset>`;
+ $('shF').innerHTML=`<div class="top"><h2 id="shT">${n}</h2><button type="button" class="x" data-close aria-label="Cerrar">×</button></div><div class="in"><p>${d}</p>
+ ${o.tam?g('tam','Tamaño',o.tam):''}${c.cob?g('cob','Cobertura',c.cob.map(x=>[x])):''}
+ ${o.salsa?'<div><label class="lab" for="salsa">¿Qué salsa quieres?</label><input class="field" id="salsa" maxlength="60" placeholder="Por ejemplo, BBQ"></div>':''}
+ ${o.ref?'<div><label class="lab" for="ref">¿Cuál refresco?</label><input class="field" id="ref" maxlength="60"></div>':''}
+ ${c.papas?`<fieldset><legend>¿Le agregas papas?</legend><div class="opts"><label><input type="radio" name="papas" id="papas0" value="0" checked>Sin papas</label><label><input type="radio" name="papas" id="papas1" value="1">Con papas · +$${PAPAS}</label></div></fieldset>`:''}
+ ${c.id==='extras'?'':'<div><label class="lab" for="sin">Indicaciones (opcional)</label><input class="field" id="sin" maxlength="120" placeholder="Sin cebolla, sin jalapeños"></div>'}
+ <p class="err" id="shE" role="alert"></p><div class="go">${qty(1,'data-q')}<button class="btn" id="shA"></button></div></div>`;
+ price();$('sheet').showModal();$('sheet').scrollTop=0;
+}
+const val=n=>+(document.querySelector(`#shF [name=${n}]:checked`)?.value||0);
+const unit=()=>(cur.o.tam?cur.o.tam[val('tam')][1]:cur.p)+(val('papas')?PAPAS:0);
+function price(){$('shA').textContent='Agregar '+$m(unit()*cur.q);document.querySelector('#shF .qty b').textContent=cur.q}
+$('shF').onchange=price;$('shF').oninput=e=>{e.target.classList.remove('bad');$('shE').textContent=''};
+$('shF').onclick=e=>{const b=e.target.closest('[data-q]');if(b){cur.q=Math.max(1,cur.q+ +b.dataset.q);price()}};
+$('shF').onsubmit=e=>{e.preventDefault();
+ const {c,n,o}=cur,d=[],tx=i=>$(i)?.value.trim();
+ for(const [i,m] of [['salsa','Escribe qué salsa quieres.'],['ref','Escribe cuál refresco quieres.']])if($(i)&&!tx(i)){$('shE').textContent=m;$(i).classList.remove('bad');void $(i).offsetWidth;$(i).classList.add('bad');$(i).focus();return}
+ if(o.tam)d.push(o.tam[val('tam')][0]);if(c.cob)d.push('Cobertura '+c.cob[val('cob')]);
+ if(tx('salsa'))d.push('Salsa: '+tx('salsa'));if(tx('ref'))d.push(tx('ref'));if(val('papas'))d.push('Con papas');if(tx('sin'))d.push('Nota: '+tx('sin'));
+ const pre={'hot-dogs':'Hot-dogs ',sliders:'Sliders ',banderillas:'Banderilla ',boneless:'Boneless ',burgers:'Burger '}[c.id]||'';
+ const u=unit();$('sheet').close();add({n:n==='Boneless Burger'?n:pre+n,u,q:cur.q,d});
+};
+
+/* datos de entrega y envío */
+const F=['nombre','dir','notas'],sv=mem.get('bf-datos')||{};
+F.forEach(f=>{$(f).value=sv[f]||'';$(f).oninput=()=>{mem.set('bf-datos',Object.fromEntries(F.map(x=>[x,$(x).value])));$(f).classList.remove('bad');check()}});
+const pago=()=>$('pagoT').checked?'Transferencia':'Efectivo';
+$('pagoT').onchange=$('pagoE').onchange=()=>check();
+const falta=()=>[!$('nombre').value.trim()&&['nombre','tu nombre'],!$('dir').value.trim()&&!geo&&['dir','tu dirección o ubicación']].filter(Boolean);
+function msg(){
+ const dir=$('dir').value.trim(),no=$('notas').value.trim();
+ return ['¡Hola, Boca Floja! Quiero hacer este pedido:','',...cart.flatMap(l=>[`*${l.q} x ${l.n}* - ${$m(l.q*l.u)}`,...l.d.map(x=>'   '+x)]),'',`*Total: ${$m(sum())}* (sin envío)`,'',`Nombre: ${$('nombre').value.trim()}`,dir&&`Dirección: ${dir}`,geo&&(geo.la?`Ubicación: https://www.google.com/maps?q=${geo.la},${geo.lo}`:'Ubicación: la mando en este chat'),no&&`Notas: ${no}`,`Pago: ${pago()}`,pago()==='Transferencia'&&'Al confirmar el total, envío mi comprobante.'].filter(x=>x===''||x).join('\n');
+}
+function check(){
+ const ok=!falta().length&&cart.length,s=$('send');$('mini').hidden=pago()!=='Transferencia';
+ s.classList.toggle('off',!ok);s.classList.toggle('wa',!!ok);
+ if(ok){s.href=`https://wa.me/${TEL}?text=${encodeURIComponent(msg())}`;$('err').textContent=abierto()?'':'Nuestro servicio es de 6 PM a 11 PM. Puedes mandar tu pedido y te respondemos al abrir.'}else{s.removeAttribute('href');$('err').textContent=''}
+}
+$('send').onclick=e=>{const f=falta();
+ if(f.length){e.preventDefault();$('err').textContent='Falta '+f.map(x=>x[1]).join(' y ')+'.';f.forEach(([i])=>{$(i).classList.remove('bad');void $(i).offsetWidth;$(i).classList.add('bad')});$(f[0][0]).focus();return}
+ setTimeout(()=>{last=cart;cart=[];geo=null;$('geoT').hidden=true;draw()},1500);
+};
+$('send').onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.currentTarget.href){e.preventDefault();e.currentTarget.click()}};
+$('geo').onclick=()=>{
+ const t=$('geoT'),no=()=>{geo={};t.textContent='No pudimos leer tu ubicación. Mándala en el chat de WhatsApp después de enviar tu pedido.';check()};
+ t.hidden=false;t.textContent='Buscando tu ubicación…';$('dir').classList.remove('bad');
+ if(!navigator.geolocation)return no();
+ try{navigator.geolocation.getCurrentPosition(p=>{geo={la:p.coords.latitude.toFixed(6),lo:p.coords.longitude.toFixed(6)};t.textContent='Listo, tu ubicación va en el pedido.';check()},no,{enableHighAccuracy:true,timeout:10000})}catch{no()}
+};
+
+/* clics generales */
+document.addEventListener('click',async e=>{
+ const p=e.target.closest('[data-p]'),x=e.target.closest('[data-close]'),c=e.target.closest('[data-copy]');
+ if(p)open(...p.dataset.p.split('-').map(Number));
+ if(x)x.closest('dialog').close();
+ if(e.target.tagName==='DIALOG')e.target.close();
+ if(c){try{await navigator.clipboard.writeText(CLABE);toast('CLABE copiada')}catch{toast('CLABE: '+CLABE)}}
+});
+$('openCart').onclick=$('bar').onclick=()=>{draw();$('cart').showModal();$('cart').scrollTop=0};
+let g=0;$('stage').onclick=()=>{const s=$('stage');s.classList.remove('hit');void s.offsetWidth;s.classList.add('hit');$('pow').textContent=['¡Smash!','¡Otra vez!','¡Bien floja!'][g++%3]};
+$('stage').addEventListener('animationend',()=>$('stage').classList.remove('hit'));
+
+/* categoría activa */
+const cats=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('#chips a').forEach(a=>{const on=a.hash==='#'+e.target.id;a.classList.toggle('on',on);if(on)$('chips').scrollTo({left:a.offsetLeft-60,behavior:calm?'auto':'smooth'})})}),{rootMargin:'-30% 0px -65% 0px'});
+$$('.cat').forEach(s=>cats.observe(s));
+draw();
+}
+</script>
+</body>
+</html>
